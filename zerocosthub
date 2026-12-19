@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>ZeroCostHub — Free All-in-One Pro App Suite</title>
+  <meta name="description" content="Free app-style online toolkit: Reel Video Maker, Exact-KB Photo Compressor, Zero-Watermark Invoice PDF, AI Text Cleaner, Security &amp; Finance Tools." />
+  <style>
+    :root{
+      --bg:#f1f5f9;--sf:#ffffff;--sf2:#f8fafc;--bd:#e2e8f0;--tx:#0f172a;--mt:#64748b;
+      --pri:#4f46e5;--pri-h:#4338ca;--gr:#059669;--gr-bg:#ecfdf5;--rd:#dc2626;--am:#d97706;--sh:0 8px 30px rgba(15,23,42,.07);
+    }
+    body.dark{
+      --bg:#060a14;--sf:#0f172a;--sf2:#1e293b;--bd:#273449;--tx:#f8fafc;--mt:#94a3b8;
+      --pri:#6366f1;--pri-h:#818cf8;--gr:#10b981;--gr-bg:rgba(16,185,129,.14);--rd:#f87171;--am:#fbbf24;--sh:0 8px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-tap-highlight-color:transparent;}
+    html,body{height:100%;background:var(--bg);color:var(--tx);transition:background .2s,color .2s;}
+    .app-shell{max-width:780px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);}
+
+    /* TOP BAR */
+    .topbar{position:sticky;top:0;z-index:40;background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+    .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.12rem;cursor:pointer;}
+    .logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--pri),var(--gr));color:#fff;display:grid;place-items:center;font-size:.95rem;}
+    .logo span{color:var(--pri);}
+    .top-ctrl{display:flex;gap:6px;align-items:center;}
+    .ctl{background:var(--sf2);color:var(--tx);border:1px solid var(--bd);padding:5px 8px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;}
+
+    /* STAGE (1-SCREEN VIEWPORT) */
+    .stage{flex:1;padding:14px 14px 86px;overflow-y:auto;}
+    .screen{animation:fadeIn .18s ease;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+    .hidden{display:none !important;}
+
+    /* CARDS & UI */
+    .card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:18px;box-shadow:var(--sh);margin-bottom:12px;}
+    .hero-tag{display:inline-block;background:var(--gr-bg);color:var(--gr);padding:4px 10px;border-radius:99px;font-size:.74rem;font-weight:700;margin-bottom:8px;}
+    h1{font-size:clamp(1.25rem,3.5vw,1.7rem);font-weight:800;line-height:1.25;margin-bottom:6px;}
+    .sub{font-size:.84rem;color:var(--mt);margin-bottom:12px;}
+
+    .shock-box{background:var(--sf2);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px;}
+    .pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+    .pill{background:var(--sf);border:1px solid var(--bd);padding:5px 9px;border-radius:8px;font-size:.76rem;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:600;}
+    .burn-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--bd);}
+    .burn{font-size:1.3rem;font-weight:800;color:var(--rd);}
+
+    .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+    @media(max-width:480px){.quick-grid{grid-template-columns:repeat(2,1fr);}}
+    .q-tile{background:var(--sf2);border:1px solid var(--bd);border-radius:13px;padding:12px 10px;cursor:pointer;text-align:center;transition:.15s;}
+    .q-tile:hover{border-color:var(--pri);transform:translateY(-1px);}
+    .q-tile span{font-size:1.45rem;display:block;margin-bottom:4px;}
+    .q-tile b{font-size:.8rem;display:block;}
+    .q-tile small{font-size:.7rem;color:var(--mt);}
+
+    /* STEPPER INSIDE TOOLS */
+    .step-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;background:var(--sf);border:1px solid var(--bd);padding:8px 12px;border-radius:12px;}
+    .step-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none;}
+    .step-pills::-webkit-scrollbar{display:none;}
+    .sp{white-space:nowrap;padding:6px 11px;border-radius:99px;border:1px solid var(--bd);background:var(--sf);color:var(--mt);font-size:.78rem;font-weight:700;cursor:pointer;}
+    .sp.act{background:var(--pri);color:#fff;border-color:var(--pri);}
+
+    .inp,select.inp,textarea.inp{width:100%;padding:10px 12px;background:var(--sf2);border:1px solid var(--bd);border-radius:10px;color:var(--tx);font-size:.9rem;margin-bottom:9px;}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    @media(max-width:560px){.row{grid-template-columns:1fr;}}
+    .btn{padding:10px 14px;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-size:.86rem;background:var(--pri);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+    .btn.gr{background:var(--gr);}.btn.dk{background:var(--sf2);color:var(--tx);border:1px solid var(--bd);}.btn.rd{background:var(--rd);}
+    .btn.full{width:100%;}
+    .box{background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;}
+
+    .inv-paper{background:#fff;color:#0f172a;padding:16px;border:1px solid #cbd5e1;border-radius:12px;margin-top:12px;font-size:.84rem;}
+    .inv-paper table{width:100%;border-collapse:collapse;margin:8px 0;}
+    .inv-paper th,.inv-paper td{border-bottom:1px solid #e2e8f0;padding:6px 4px;text-align:left;}
+
+    /* FIXED BOTTOM NAVIGATION DOCK */
+    .botbar{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none;}
+    .bot-in{pointer-events:auto;width:100%;max-width:780px;background:var(--sf);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px;box-shadow:0 -4px 20px rgba(0,0,0,.08);}
+    .bn{background:transparent;border:none;color:var(--mt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;cursor:pointer;font-size:.7rem;font-weight:700;border-radius:10px;}
+    .bn span{font-size:1.18rem;line-height:1;}
+    .bn.act{color:var(--pri);background:var(--sf2);}
+
+    @media print{
+      .no-print,.topbar,.botbar,.step-bar,.step-pills{display:none !important;}
+      html,body,.app-shell,.stage{height:auto !important;overflow:visible !important;background:#fff !important;padding:0 !important;}
+      .card{border:none;box-shadow:none;padding:0;}
+      .inv-paper{border:none;margin:0;}
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP APP BAR -->
+  <header class="topbar no-print">
+    <div class="logo" onclick="nav('home')"><div class="logo-mark">⚡</div>ZeroCost<span>Hub</span></div>
+    <div class="top-ctrl">
+      <select id="g-lang" class="ctl" title="Language">
+        <option value="auto">🌐 Auto</option><option value="en">EN</option><option value="hi">हिन्दी</option><option value="es">ES</option><option value="fr">FR</option><option value="de">DE</option>
+      </select>
+      <select id="g-cur" class="ctl" title="Currency">
+        <option value="USD">$ USD</option><option value="INR">₹ INR</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option>
+      </select>
+      <button id="thm-btn" class="ctl" onclick="toggleTheme()">🌙</button>
+    </div>
+  </header>
+
+  <!-- MAIN SINGLE-SCREEN STAGE -->
+  <main class="stage">
+
+    <!-- SCREEN 1: HOME -->
+    <section id="scr-home" class="screen">
+      <div class="card">
+        <span class="hero-tag" data-i18n="hero_tag">100% Free • No Watermark • No Login</span>
+        <h1 data-i18n="hero_h1">All Pro Online Tools — Free Forever</h1>
+        <p class="sub" data-i18n="hero_p">Replace expensive apps in 1 tap. Everything runs privately inside your browser.</p>
+
+        <div class="shock-box">
+          <b style="font-size:.82rem;" data-i18n="shock_t">Tick paid apps you want FREE right now:</b>
+          <div class="pills">
+            <label class="pill"><input type="checkbox" class="sc" data-u="28" checked> Video ($28)</label>
+            <label class="pill"><input type="checkbox" class="sc" data-u="23" checked> Photo ($23)</label>
+            <label class="pill"><input type="checkbox" class="sc" data-u="15"> PDF Bill ($15)</label>
+            <label class="pill"><input type="checkbox" class="sc" data-u="12"> AI Text ($12)</label>
+            <label class="pill"><input type="checkbox" class="sc" data-u="10"> Security ($10)</label>
+          </div>
+          <div class="burn-row">
+            <div><small style="color:var(--mt);font-size:.74rem;" data-i18n="burn_lbl">Yearly Cost Saved:</small><div class="burn" id="burn-val">$612 / yr</div></div>
+            <button class="btn gr" onclick="openTool(0)" data-i18n="btn_go">🚀 Start Free Tools →</button>
+          </div>
+        </div>
+
+        <b style="font-size:.86rem;" data-i18n="pick_tool">Or jump straight to any tool:</b>
+        <div class="quick-grid">
+          <div class="q-tile" onclick="openTool(0)"><span>🎬</span><b data-i18n="t_vid">Video Maker</b><small data-i18n="d_vid">Reels, 0 watermark</small></div>
+          <div class="q-tile" onclick="openTool(1)"><span>🖼️</span><b data-i18n="t_ph">Photo KB</b><small data-i18n="d_ph">Exact KB + GPS</small></div>
+          <div class="q-tile" onclick="openTool(2)"><span>🧾</span><b data-i18n="t_inv">Invoice PDF</b><small data-i18n="d_inv">Bills &amp; Quotes</small></div>
+          <div class="q-tile" onclick="openTool(3)"><span>✍️</span><b data-i18n="t_ai">AI Cleaner</b><small data-i18n="d_ai">Text + Notepad</small></div>
+          <div class="q-tile" onclick="openTool(4)"><span>🔐</span><b data-i18n="t_sec">Security &amp; WA</b><small data-i18n="d_sec">Pass &amp; Links</small></div>
+          <div class="q-tile" onclick="openTool(5)"><span>📈</span><b data-i18n="t_fin">Money &amp; EMI</b><small data-i18n="d_fin">Loan &amp; Wealth</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE TOOLS WORKSPACE (STEP BY STEP) -->
+    <section id="scr-tools" class="screen hidden">
+      <div class="step-bar no-print">
+        <button class="btn dk" style="padding:6px 10px;font-size:.8rem;" onclick="prevTool()" data-i18n="btn_back">← Back</button>
+        <span id="step-lbl" style="font-size:.82rem;font-weight:800;">Tool 1 / 6</span>
+        <button class="btn" style="padding:6px 10px;font-size:.8rem;" onclick="nextTool()" data-i18n="btn_next">Next →</button>
+      </div>
+
+      <div class="step-pills no-print">
+        <button class="sp act" id="sp-0" onclick="openTool(0)">🎬 Video</button>
+        <button class="sp" id="sp-1" onclick="openTool(1)">🖼️ Photo KB</button>
+        <button class="sp" id="sp-2" onclick="openTool(2)">🧾 Invoice</button>
+        <button class="sp" id="sp-3" onclick="openTool(3)">✍️ AI Clean</button>
+        <button class="sp" id="sp-4" onclick="openTool(4)">🔐 Security</button>
+        <button class="sp" id="sp-5" onclick="openTool(5)">📈 Finance</button>
+      </div>
+
+      <!-- 1. VIDEO -->
+      <div id="p-0" class="card no-print">
+        <h2 style="font-size:1.12rem;margin-bottom:4px;" data-i18n="vh2">🎬 Free Animated Text-Reel Video Maker</h2>
+        <p class="sub" data-i18n="vsub">Write 1 line per slide to create a silent animated video with zero watermark.</p>
+        <textarea id="v-lines" class="inp" rows="3">Stop paying monthly for simple apps
+Use 100% free browser tools here
+Save $600+ every year starting today!</textarea>
+        <div class="row">
+          <select id="v-sz" class="inp"><option value="reel">Vertical Reel / Shorts (9:16)</option><option value="sq">Square Post (1:1)</option></select>
+          <select id="v-th" class="inp"><option value="neon">Midnight Indigo</option><option value="grn">Emerald Wealth</option><option value="gold">Royal Gold</option></select>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button id="v-go" class="btn gr" onclick="makeVid()" data-i18n="v_btn">🎬 Generate Video</button>
+          <a id="v-dl" class="btn hidden" download="zerocost-reel.webm" data-i18n="v_dl">⬇️ Download Video</a>
+          <span id="v-st" style="font-size:.8rem;color:var(--am);font-weight:700;"></span>
+        </div>
+        <video id="v-prev" controls class="hidden" style="width:100%;max-height:280px;margin-top:10px;border-radius:10px;background:#000;"></video>
+        <canvas id="v-cv" class="hidden"></canvas>
+      </div>
+
+      <!-- 2. PHOTO -->
+      <div id="p-1" class="card hidden no-print">
+        <h2 style="font-size:1.12rem;margin-bottom:4px;" data-i18n="ph2">🖼️ Exact-KB Photo Compressor &amp; GPS Cleaner</h2>
+        <p class="sub" data-i18n="phsub">Shrink photos to exact KB (e.g. 40 KB) &amp; strip hidden GPS data offline.</p>
+        <input type="file" id="ph-file" accept="image/*" class="inp" />
+        <div class="row">
+          <input id="ph-kb" type="number" class="inp" placeholder="Target Max KB (e.g. 40)" min="5" />
+          <input id="ph-w" type="number" class="inp" placeholder="Max Width px (optional)" />
+        </div>
+        <div class="row">
+          <select id="ph-flt" class="inp"><option value="none">Original Filter</option><option value="grayscale(100%)">Black &amp; White</option><option value="contrast(125%) brightness(105%)">HD Crisp</option></select>
+          <div style="padding-top:4px;"><small style="color:var(--mt);">Quality: <b id="ph-qv">80%</b></small><input id="ph-q" type="range" min="10" max="100" value="80" style="width:100%" /></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button class="btn gr" onclick="procImg()" data-i18n="ph_btn">✨ Compress &amp; Clean</button>
+          <a id="ph-dl" class="btn hidden" download="clean-photo.jpg" data-i18n="ph_dl">⬇️ Download Photo</a>
+        </div>
+        <div id="ph-info" class="box hidden" style="font-size:.82rem;"></div>
+        <canvas id="ph-cv" style="max-width:100%;max-height:240px;margin-top:10px;border-radius:10px;display:none;"></canvas>
+      </div>
+
+      <!-- 3. INVOICE -->
+      <div id="p-2" class="card hidden">
+        <div class="no-print">
+          <h2 style="font-size:1.12rem;margin-bottom:4px;" data-i18n="inh2">🧾 Free Invoice, Quote &amp; Receipt Maker</h2>
+          <p class="sub" data-i18n="insub">Zero watermark PDF bills. Business name saves automatically.</p>
+          <div class="row">
+            <select id="in-type" class="inp"><option value="INVOICE">Invoice / Bill</option><option value="QUOTATION">Quotation</option><option value="RECEIPT">Receipt</option></select>
+            <input id="in-biz" class="inp" placeholder="Your Business Name" />
+          </div>
+          <div class="row">
+            <input id="in-cli" class="inp" placeholder="Client Name" />
+            <div style="display:flex;gap:6px;"><input id="in-tax" type="number" class="inp" value="0" min="0" placeholder="Tax%" /><input id="in-dis" type="number" class="inp" value="0" min="0" placeholder="Disc%" /></div>
+          </div>
+          <div class="row">
+            <input id="in-desc" class="inp" placeholder="Item / Service" />
+            <div style="display:flex;gap:6px;"><input id="in-qty" type="number" class="inp" value="1" min="1" style="width:65px;" /><input id="in-pri" type="number" class="inp" placeholder="Price" /><button class="btn" onclick="addInv()" style="height:39px;">+Add</button></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn gr" onclick="window.print()" data-i18n="in_pdf">🖨️ Save PDF / Print</button>
+            <button class="btn dk" onclick="copyInv()" data-i18n="in_wa">📋 Copy WhatsApp Bill</button>
+          </div>
+        </div>
+        <div id="inv-sheet" class="inv-paper"></div>
+      </div>
+
+      <!-- 4. AI TEXT & NOTES -->
+      <div id="p-3" class="card hidden no-print">
+        <h2 style="font-size:1.12rem;margin-bottom:4px;" data-i18n="aih2">✍️ AI Text Cleaner &amp; Private Notepad</h2>
+        <p class="sub" data-i18n="aisub">Remove **, ###, hidden AI spaces &amp; ChatGPT tracking links in 1 click.</p>
+        <textarea id="ai-box" class="inp" rows="4" placeholder="Paste messy AI or WhatsApp text..."></textarea>
+        <div id="ai-stats" style="font-size:.78rem;color:var(--am);font-weight:700;margin-bottom:8px;">Words: 0 | Chars: 0</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+          <button class="btn gr" onclick="aiAct('clean')" data-i18n="ai_cln">✨ Clean AI Text</button>
+          <button class="btn dk" onclick="aiAct('up')">UPPER</button>
+          <button class="btn dk" onclick="aiAct('low')">lower</button>
+          <button class="btn dk" onclick="aiAct('title')">Title</button>
+          <button class="btn dk" onclick="aiAct('dedup')">Dedup</button>
+          <button class="btn" onclick="copyText(el('ai-box').value)">📋 Copy</button>
+        </div>
+        <b style="font-size:.86rem;" data-i18n="pad_t">📝 Private Auto-Save Notes</b>
+        <textarea id="pad-box" class="inp" rows="3" placeholder="Auto-saves privately in your browser..." style="margin-top:6px;"></textarea>
+      </div>
+
+      <!-- 5. SECURITY & WA -->
+      <div id="p-4" class="card hidden no-print">
+        <h2 style="font-size:1.12rem;margin-bottom:4px;" data-i18n="sech2">🔐 Security Lab &amp; WhatsApp Direct Link</h2>
+        <p class="sub" data-i18n="secsub">Create direct WhatsApp links, test passwords &amp; clean tracking URLs.</p>
+        <div class="box">
+          <b style="font-size:.85rem;">1. WhatsApp Direct Chat Link</b>
+          <div class="row" style="margin-top:6px;">
+            <input id="wa-num" class="inp" placeholder="Country+Number (e.g. 919876543210)" />
+            <input id="wa-msg" class="inp" placeholder="Message (optional)" />
+          </div>
+          <button class="btn gr" onclick="makeWA()">💬 Create &amp; Copy Link</button>
+          <div id="wa-out" style="font-size:.8rem;margin-top:6px;word-break:break-all;"></div>
+        </div>
+        <div class="box">
+          <b style="font-size:.85rem;">2. Password Crack-Time &amp; Generator</b>
+          <input id="pw-in" class="inp" placeholder="Test sample password..." style="margin-top:6px;" />
+          <div id="pw-res" style="font-size:.8rem;margin-bottom:6px;color:var(--mt);">Type or generate below:</div>
+          <button class="btn" onclick="genPw()">⚡ Generate Strong</button>
+          <button class="btn dk" onclick="copyText(el('pw-in').value)">📋 Copy</button>
+        </div>
+        <div class="box">
+          <b style="font-size:.85rem;">3. Suspicious Link &amp; Tracker Cleaner</b>
+          <input id="lk-in" class="inp" placeholder="Paste URL (https://...)" style="margin-top:6px;" />
+          <button class="btn" onclick="chkLink()">🔍 Inspect &amp; Clean</button>
+          <div id="lk-res" style="font-size:.8rem;margin-top:6px;"></div>
+        </div>
+      </div>
+
+      <!-- 6. FINANCE -->
+      <div id="p-5" class="card hidden no-print">
+        <h2 style="font-size:1.12rem;margin-bottom:4px;" data-i18n="finh2">📈 Compound Wealth &amp; Loan EMI Simulator</h2>
+        <p class="sub" data-i18n="finsub">Check investment growth and bank loan interest instantly.</p>
+        <div class="row">
+          <div><small style="color:var(--mt);">Amount</small><input id="f-amt" type="number" class="inp" value="10000" /></div>
+          <div><small style="color:var(--mt);">Monthly Add</small><input id="f-mo" type="number" class="inp" value="200" /></div>
+        </div>
+        <div class="row">
+          <div><small style="color:var(--mt);">Annual Rate (%)</small><input id="f-rt" type="number" class="inp" value="10" step="0.5" /></div>
+          <div><small style="color:var(--mt);">Years</small><input id="f-yr" type="number" class="inp" value="10" min="1" max="50" /></div>
+        </div>
+        <div id="f-out" class="box" style="font-size:.9rem;"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: HOW TO USE -->
+    <section id="scr-how" class="screen hidden">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:4px;" data-i18n="how_h2">📖 How to Use in 3 Simple Steps</h2>
+        <p class="sub" data-i18n="how_sub">Everything runs inside one screen—zero downloads or accounts needed.</p>
+        <div class="box"><b data-i18n="st1_t">1. Start from Home or Tools Bar</b><p class="sub" style="margin:4px 0 0;" data-i18n="st1_d">Tap any tool card on Home, or use Next → / ← Back to move through tools.</p></div>
+        <div class="box"><b data-i18n="st2_t">2. 100% Private Processing</b><p class="sub" style="margin:4px 0 0;" data-i18n="st2_d">Your photos, videos, bills, and notes never leave your phone or PC.</p></div>
+        <div class="box"><b data-i18n="st3_t">3. Save &amp; Share Free</b><p class="sub" style="margin:4px 0 0;" data-i18n="st3_d">Export clean results with zero watermarks anytime.</p></div>
+        <button class="btn gr full" style="margin-top:14px;" onclick="openTool(0)" data-i18n="btn_go">🚀 Start Free Tools →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: LEGAL & ABOUT -->
+    <section id="scr-legal" class="screen hidden">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:8px;" data-i18n="ft_legal">⚖️ Legal, Privacy &amp; Terms</h2>
+        <div class="step-pills">
+          <button class="sp act" id="lgb-about" onclick="showLegal('about')" data-i18n="lg_ab">About</button>
+          <button class="sp" id="lgb-priv" onclick="showLegal('priv')" data-i18n="lg_pr">Privacy</button>
+          <button class="sp" id="lgb-term" onclick="showLegal('term')" data-i18n="lg_tm">Terms</button>
+          <button class="sp" id="lgb-disc" onclick="showLegal('disc')" data-i18n="lg_dc">Copyright</button>
+          <button class="sp" id="lgb-cont" onclick="showLegal('cont')" data-i18n="lg_ct">Contact</button>
+        </div>
+        <div id="legal-content" class="box" style="font-size:.86rem;"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: SETTINGS -->
+    <section id="scr-set" class="screen hidden">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:4px;" data-i18n="seth2">⚙️ Settings &amp; Preferences</h2>
+        <p class="sub" data-i18n="setsub">Customize language, theme, and local storage on this device.</p>
+        <label style="font-size:.8rem;color:var(--mt);" data-i18n="set_thm">Theme</label>
+        <select id="s-thm" class="inp" onchange="setTheme(this.value)"><option value="light">☀️ Clean Light (Pro)</option><option value="dark">🌙 Dark Mode</option></select>
+        <label style="font-size:.8rem;color:var(--mt);" data-i18n="set_lang">Language</label>
+        <select id="s-lang" class="inp" onchange="setLang(this.value)"><option value="auto">🌐 Auto Detect</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
+        <button class="btn dk full" style="margin-bottom:10px;" onclick="copyText('⚡ Try ZeroCostHub Free Tools: '+location.href)" data-i18n="btn_share">📤 Share App Link</button>
+        <button class="btn rd full" onclick="clearData()" data-i18n="set_clr">🗑️ Clear All Saved Local Data</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FIXED BOTTOM APP BAR -->
+  <nav class="botbar no-print">
+    <div class="bot-in">
+      <button class="bn act" id="bn-home" onclick="nav('home')"><span>🏠</span><b data-i18n="bn_home">Home</b></button>
+      <button class="bn" id="bn-tools" onclick="nav('tools')"><span>🧰</span><b data-i18n="bn_tools">Tools</b></button>
+      <button class="bn" id="bn-how" onclick="nav('how')"><span>📖</span><b data-i18n="bn_how">Guide</b></button>
+      <button class="bn" id="bn-legal" onclick="nav('legal')"><span>⚖️</span><b data-i18n="bn_legal">Terms</b></button>
+      <button class="bn" id="bn-set" onclick="nav('set')"><span>⚙️</span><b data-i18n="bn_set">Settings</b></button>
+    </div>
+  </nav>
+</div>
+
+<script>
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function copyText(t){if(!t){alert('Nothing to copy!');return;}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('Copied!'),()=>fbCopy(t));}else fbCopy(t);}
+function fbCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');alert('Copied!');}catch(e){alert('Copy manually.');}document.body.removeChild(a);}
+
+/* NAVIGATION */
+var curToolIdx=0;
+function nav(s){
+  ['home','tools','how','legal','set'].forEach(k=>{
+    el('scr-'+k).classList.toggle('hidden',k!==s);
+    el('bn-'+k).classList.toggle('act',k===s);
+  });
+  window.scrollTo(0,0);
+}
+function openTool(idx){
+  curToolIdx=idx;
+  nav('tools');
+  for(var i=0;i<6;i++){
+    el('p-'+i).classList.toggle('hidden',i!==idx);
+    el('sp-'+i).classList.toggle('act',i===idx);
+  }
+  el('step-lbl').textContent='Tool '+(idx+1)+' / 6';
+}
+function nextTool(){openTool((curToolIdx+1)%6);}
+function prevTool(){if(curToolIdx===0)nav('home');else openTool(curToolIdx-1);}
+
+/* MULTI-LANGUAGE + AUTO DETECT */
+var T={
+  en:{hero_tag:"100% Free • No Watermark • No Login",hero_h1:"All Pro Online Tools — Free Forever",hero_p:"Replace expensive apps in 1 tap. Everything runs privately inside your browser.",shock_t:"Tick paid apps you want FREE right now:",burn_lbl:"Yearly Cost Saved:",btn_go:"🚀 Start Free Tools →",pick_tool:"Or jump straight to any tool:",t_vid:"Video Maker",d_vid:"Reels, 0 watermark",t_ph:"Photo KB",d_ph:"Exact KB + GPS",t_inv:"Invoice PDF",d_inv:"Bills & Quotes",t_ai:"AI Cleaner",d_ai:"Text + Notepad",t_sec:"Security & WA",d_sec:"Pass & Links",t_fin:"Money & EMI",d_fin:"Loan & Wealth",btn_back:"← Back",btn_next:"Next →",vh2:"🎬 Free Animated Text-Reel Video Maker",vsub:"Write 1 line per slide to create a silent animated video with zero watermark.",v_btn:"🎬 Generate Video",v_dl:"⬇️ Download Video",ph2:"🖼️ Exact-KB Photo Compressor & GPS Cleaner",phsub:"Shrink photos to exact KB (e.g. 40 KB) & strip hidden GPS data offline.",ph_btn:"✨ Compress & Clean",ph_dl:"⬇️ Download Photo",inh2:"🧾 Free Invoice, Quote & Receipt Maker",insub:"Zero watermark PDF bills. Business name saves automatically.",in_pdf:"🖨️ Save PDF / Print",in_wa:"📋 Copy WhatsApp Bill",aih2:"✍️ AI Text Cleaner & Private Notepad",aisub:"Remove **, ###, hidden AI spaces & ChatGPT tracking links in 1 click.",ai_cln:"✨ Clean AI Text",pad_t:"📝 Private Auto-Save Notes",sech2:"🔐 Security Lab & WhatsApp Direct Link",secsub:"Create direct WhatsApp links, test passwords & clean tracking URLs.",finh2:"📈 Compound Wealth & Loan EMI Simulator",finsub:"Check investment growth and bank loan interest instantly.",how_h2:"📖 How to Use in 3 Simple Steps",how_sub:"Everything runs inside one screen—zero downloads or accounts needed.",st1_t:"1. Start from Home or Tools Bar",st1_d:"Tap any tool card on Home, or use Next → / ← Back to move through tools.",st2_t:"2. 100% Private Processing",st2_d:"Your photos, videos, bills, and notes never leave your phone or PC.",st3_t:"3. Save & Share Free",st3_d:"Export clean results with zero watermarks anytime.",ft_legal:"⚖️ Legal, Privacy & Terms",lg_ab:"About",lg_pr:"Privacy",lg_tm:"Terms",lg_dc:"Copyright",lg_ct:"Contact",seth2:"⚙️ Settings & Preferences",setsub:"Customize language, theme, and local storage on this device.",set_thm:"Theme",set_lang:"Language",btn_share:"📤 Share App Link",set_clr:"🗑️ Clear All Saved Local Data",bn_home:"Home",bn_tools:"Tools",bn_how:"Guide",bn_legal:"Terms",bn_set:"Settings"},
+  hi:{hero_tag:"100% फ्री • बिना वॉटरमार्क • बिना लॉगिन",hero_h1:"सभी प्रो टूल्स एक स्क्रीन में — हमेशा फ्री",hero_p:"महंगे ऐप्स को 1 क्लिक में बदलें। सब कुछ आपके ब्राउज़र में प्राइवेट चलता है।",shock_t:"जिन पेड ऐप्स को यहाँ फ्री चलाना है टिक करें:",burn_lbl:"सालाना बचत:",btn_go:"🚀 फ्री टूल्स शुरू करें →",pick_tool:"या सीधे कोई भी टूल खोलें:",t_vid:"वीडियो मेकर",d_vid:"रील्स, 0 वॉटरमार्क",t_ph:"फोटो KB",d_ph:"सही KB + GPS",t_inv:"इनवॉइस PDF",d_inv:"बिल और कोटेशन",t_ai:"AI क्लीनर",d_ai:"टेक्स्ट + नोटपैड",t_sec:"सिक्योरिटी व WA",d_sec:"पासवर्ड व लिंक",t_fin:"मनी व EMI",d_fin:"लोन और निवेश",btn_back:"← पीछे",btn_next:"आगे →",vh2:"🎬 फ्री एनिमेटेड रील वीडियो मेकर",vsub:"हर लाइन में टेक्स्ट लिखें और बिना वॉटरमार्क वाला वीडियो बनाएं।",v_btn:"🎬 वीडियो बनाएं",v_dl:"⬇️ वीडियो डाउनलोड",ph2:"🖼️ सही KB फोटो कंप्रेसर और GPS क्लीनर",phsub:"फोटो को 40KB में बदलें और छुपी GPS लोकेशन हटाएं।",ph_btn:"✨ कंप्रेस व साफ करें",ph_dl:"⬇️ फोटो डाउनलोड",inh2:"🧾 फ्री बिल, कोटेशन व रसीद मेकर",insub:"बिना वॉटरमार्क और बिना लॉगिन के PDF बिल बनाएं।",in_pdf:"🖨️ PDF सेव / प्रिंट",in_wa:"📋 व्हाट्सएप बिल कॉपी",aih2:"✍️ AI टेक्स्ट क्लीनर व नोटपैड",aisub:"ChatGPT के **, ### और ट्रैकिंग लिंक 1 क्लिक में हटाएं।",ai_cln:"✨ टेक्स्ट साफ करें",pad_t:"📝 प्राइवेट ऑटो-सेव नोट्स",sech2:"🔐 सिक्योरिटी लैब व व्हाट्सएप लिंक",secsub:"डायरेक्ट व्हाट्सएप लिंक बनाएं, पासवर्ड व संदिग्ध लिंक जांचें।",finh2:"📈 वेल्थ और लोन EMI कैलकुलेटर",finsub:"निवेश की बढ़त और बैंक ब्याज का हिसाब तुरंत देखें।",how_h2:"📖 3 आसान स्टेप्स में चलाएं",how_sub:"सब कुछ एक ही स्क्रीन पर—कोई लॉगिन नहीं।",st1_t:"1. Home या Tools से शुरू करें",st1_d:"किसी भी कार्ड पर दबाएं या आगे/पीछे बटन से टूल्स बदलें।",st2_t:"2. 100% प्राइवेट प्रोसेसिंग",st2_d:"आपकी फाइलें कहीं अपलोड नहीं होतीं।",st3_t:"3. सेव व शेयर करें",st3_d:"बिना वॉटरमार्क के रिजल्ट डाउनलोड करें।",ft_legal:"⚖️ नियम, प्राइवेसी और शर्तें",lg_ab:"हमारे बारे में",lg_pr:"प्राइवेसी",lg_tm:"नियम व शर्तें",lg_dc:"कॉपीराइट",lg_ct:"संपर्क",seth2:"⚙️ सेटिंग्स",setsub:"भाषा, थीम और सेव डेटा यहां बदलें।",set_thm:"थीम",set_lang:"भाषा",btn_share:"📤 ऐप लिंक शेयर करें",set_clr:"🗑️ सेव डेटा हटाएं",bn_home:"होम",bn_tools:"टूल्स",bn_how:"गाइड",bn_legal:"नियम",bn_set:"सेटिंग्स"},
+  es:{hero_tag:"100% Gratis • Sin marca de agua • Sin registro",hero_h1:"Herramientas Pro en 1 Pantalla — Gratis",hero_p:"Reemplaza apps de pago en 1 clic. Todo funciona privado en tu navegador.",shock_t:"Marca apps de pago para usarlos GRATIS:",burn_lbl:"Ahorro anual:",btn_go:"🚀 Empezar Gratis →",pick_tool:"O elige una herramienta:",t_vid:"Video Reel",d_vid:"Sin marca de agua",t_ph:"Foto KB",d_ph:"KB exactos + GPS",t_inv:"Factura PDF",d_inv:"Facturas y recibos",t_ai:"Texto IA",d_ai:"Limpiar + Notas",t_sec:"Seguridad WA",d_sec:"Claves y enlaces",t_fin:"Dinero y EMI",d_fin:"Préstamos",btn_back:"← Atrás",btn_next:"Siguiente →",vh2:"🎬 Creador de Video Reel Gratis",vsub:"Una línea por diapositiva para crear un video sin marca de agua.",v_btn:"🎬 Crear Video",v_dl:"⬇️ Descargar",ph2:"🖼️ Compresor Foto KB y GPS",phsub:"Reduce fotos a KB exactos y limpia datos GPS.",ph_btn:"✨ Comprimir",ph_dl:"⬇️ Descargar",inh2:"🧾 Facturas y Recibos PDF Gratis",insub:"Facturas PDF sin marca de agua.",in_pdf:"🖨️ Guardar PDF",in_wa:"📋 Copiar WhatsApp",aih2:"✍️ Limpiador IA y Bloc",aisub:"Elimina **, ### y enlaces de ChatGPT en 1 clic.",ai_cln:"✨ Limpiar Texto",pad_t:"📝 Notas Privadas",sech2:"🔐 Seguridad y Enlace WhatsApp",secsub:"Crea enlaces WhatsApp, claves y limpia URLs.",finh2:"📈 Simulador Finanzas y Préstamos",finsub:"Calcula intereses compuestos y cuotas.",how_h2:"📖 Cómo usar en 3 pasos",how_sub:"Todo en una pantalla sin registro.",st1_t:"1. Elige en Inicio",st1_d:"Toca una tarjeta o usa Siguiente →.",st2_t:"2. 100% Privado",st2_d:"Tus archivos no salen de tu equipo.",st3_t:"3. Descarga gratis",st3_d:"Exporta sin marcas de agua.",ft_legal:"⚖️ Legal, Privacidad y Términos",lg_ab:"Acerca",lg_pr:"Privacidad",lg_tm:"Términos",lg_dc:"Copyright",lg_ct:"Contacto",seth2:"⚙️ Ajustes",setsub:"Idioma, tema y datos locales.",set_thm:"Tema",set_lang:"Idioma",btn_share:"📤 Compartir",set_clr:"🗑️ Borrar Datos",bn_home:"Inicio",bn_tools:"Tools",bn_how:"Guía",bn_legal:"Legal",bn_set:"Ajustes"},
+  fr:{hero_tag:"100% Gratuit • Sans filigrane • Sans compte",hero_h1:"Outils Pro en 1 Écran — Gratuits",hero_p:"Remplacez les apps payantes en 1 clic, en toute confidentialité.",shock_t:"Cochez les apps à remplacer gratuitement :",burn_lbl:"Économie annuelle :",btn_go:"🚀 Démarrer →",pick_tool:"Ou choisissez un outil :",t_vid:"Vidéo Reel",d_vid:"Sans filigrane",t_ph:"Photo Ko",d_ph:"Ko exact + GPS",t_inv:"Facture PDF",d_inv:"Devis & Reçus",t_ai:"Texte IA",d_ai:"Nettoyeur + Notes",t_sec:"Sécurité WA",d_sec:"Mots de passe",t_fin:"Finance",d_fin:"Crédit & Épargne",btn_back:"← Retour",btn_next:"Suivant →",vh2:"🎬 Créateur Vidéo Reel Gratuit",vsub:"Une ligne par diapositive, zéro filigrane.",v_btn:"🎬 Générer",v_dl:"⬇️ Télécharger",ph2:"🖼️ Compresseur Photo Ko",phsub:"Réduisez en Ko exacts et supprimez le GPS.",ph_btn:"✨ Compresser",ph_dl:"⬇️ Télécharger",inh2:"🧾 Factures & Devis PDF Gratuits",insub:"PDF illimités sans filigrane.",in_pdf:"🖨️ Sauver PDF",in_wa:"📋 Copier WhatsApp",aih2:"✍️ Nettoyeur IA & Notes",aisub:"Supprimez **, ### et traceurs en 1 clic.",ai_cln:"✨ Nettoyer",pad_t:"📝 Notes Privées",sech2:"🔐 Sécurité & Lien WhatsApp",secsub:"Liens WhatsApp, mots de passe et URLs.",finh2:"📈 Simulateur Finance & Crédit",finsub:"Calculez intérêts et mensualités.",how_h2:"📖 Mode d'emploi en 3 étapes",how_sub:"Tout tient sur un seul écran.",st1_t:"1. Choisissez un outil",st1_d:"Cliquez sur une carte ou Suivant →.",st2_t:"2. 100% Privé",st2_d:"Rien ne quitte votre appareil.",st3_t:"3. Téléchargez",st3_d:"Sans filigrane.",ft_legal:"⚖️ Mentions Légales & Conditions",lg_ab:"À propos",lg_pr:"Confidentialité",lg_tm:"Conditions",lg_dc:"Copyright",lg_ct:"Contact",seth2:"⚙️ Paramètres",setsub:"Thème, langue et stockage local.",set_thm:"Thème",set_lang:"Langue",btn_share:"📤 Partager",set_clr:"🗑️ Effacer Données",bn_home:"Accueil",bn_tools:"Outils",bn_how:"Guide",bn_legal:"Légal",bn_set:"Réglages"},
+  de:{hero_tag:"100% Kostenlos • Kein Wasserzeichen • Kein Login",hero_h1:"Alle Pro-Tools auf 1 Screen — Gratis",hero_p:"Ersetzen Sie teure Abos mit 1 Klick, 100% privat im Browser.",shock_t:"Teure Abos wählen & kostenlos ersetzen:",burn_lbl:"Jährliche Ersparnis:",btn_go:"🚀 Kostenlos starten →",pick_tool:"Oder direkt Tool wählen:",t_vid:"Video-Maker",d_vid:"Reels ohne Logo",t_ph:"Foto KB",d_ph:"Exakte KB + GPS",t_inv:"PDF Rechnung",d_inv:"Belege & Quittung",t_ai:"KI-Reiniger",d_ai:"Text + Notizen",t_sec:"Sicherheit WA",d_sec:"Passwort & Links",t_fin:"Finanzen",d_fin:"Kredit & Zinsen",btn_back:"← Zurück",btn_next:"Weiter →",vh2:"🎬 Kostenloser Reel-Video-Maker",vsub:"Eine Zeile pro Folie, ohne Wasserzeichen.",v_btn:"🎬 Video erstellen",v_dl:"⬇️ Laden",ph2:"🖼️ Exakter KB Foto-Kompressor",phsub:"Fotos in exakte KB verkleinern & GPS löschen.",ph_btn:"✨ Komprimieren",ph_dl:"⬇️ Laden",inh2:"🧾 Kostenloser Rechnungs-Maker",insub:"Unbegrenzte PDF-Rechnungen ohne Logo.",in_pdf:"🖨️ Als PDF",in_wa:"📋 WhatsApp Kopie",aih2:"✍️ KI-Text-Reiniger & Notizen",aisub:"Entfernen Sie **, ### und Tracker mit 1 Klick.",ai_cln:"✨ Text reinigen",pad_t:"📝 Private Notizen",sech2:"🔐 Sicherheit & WhatsApp-Link",secsub:"WhatsApp-Links, Passwörter & Link-Check.",finh2:"📈 Vermögens- & Kreditrechner",finsub:"Zinsen und Raten sofort berechnen.",how_h2:"📖 In 3 einfachen Schritten",how_sub:"Alles auf einem Screen ohne Login.",st1_t:"1. Tool wählen",st1_d:"Karte tippen oder Weiter → nutzen.",st2_t:"2. 100% Lokal",st2_d:"Keine Dateien verlassen Ihr Gerät.",st3_t:"3. Gratis laden",st3_d:"Ohne Wasserzeichen.",ft_legal:"⚖️ Rechtliches & Datenschutz",lg_ab:"Über uns",lg_pr:"Datenschutz",lg_tm:"AGB",lg_dc:"Copyright",lg_ct:"Kontakt",seth2:"⚙️ Einstellungen",setsub:"Design, Sprache & lokale Daten.",set_thm:"Design",set_lang:"Sprache",btn_share:"📤 Teilen",set_clr:"🗑️ Daten löschen",bn_home:"Home",bn_tools:"Tools",bn_how:"Hilfe",bn_legal:"Recht",bn_set:"Setup"}
+};
+
+function getResolvedLang(v){if(v!=='auto')return T[v]?v:'en';var b=(navigator.language||'en').slice(0,2).toLowerCase();return T[b]?b:'en';}
+function applyLang(v){
+  var dict=T[getResolvedLang(v)]||T.en;
+  document.querySelectorAll('[data-i18n]').forEach(n=>{var k=n.getAttribute('data-i18n');if(dict[k])n.textContent=dict[k];});
+  el('g-lang').value=v;el('s-lang').value=v;
+}
+function setLang(v){try{localStorage.setItem('zch_lang',v);}catch(e){}applyLang(v);}
+el('g-lang').addEventListener('change',function(){setLang(this.value);});
+
+/* THEME & CURRENCY */
+function setTheme(m){document.body.classList.toggle('dark',m==='dark');el('thm-btn').textContent=m==='dark'?'☀️':'🌙';el('s-thm').value=m;try{localStorage.setItem('zch_thm',m);}catch(e){}}
+function toggleTheme(){setTheme(document.body.classList.contains('dark')?'light':'dark');}
+
+var cur='USD',rates={USD:1,INR:85,EUR:.92,GBP:.79},syms={USD:'$',INR:'₹',EUR:'€',GBP:'£'};
+function fmt(u){return syms[cur]+Math.round(u*rates[cur]).toLocaleString(cur==='INR'?'en-IN':'en-US');}
+function fmtRaw(n){return syms[cur]+Math.round(n).toLocaleString(cur==='INR'?'en-IN':'en-US');}
+function updShock(){var cs=document.querySelectorAll('.sc'),m=0;for(var i=0;i<cs.length;i++)if(cs[i].checked)m+=parseFloat(cs[i].getAttribute('data-u'));el('burn-val').textContent=fmt(m*12)+' / yr';}
+document.querySelectorAll('.sc').forEach(c=>c.addEventListener('change',updShock));
+el('g-cur').addEventListener('change',function(){cur=this.value;try{localStorage.setItem('zch_cur',cur);}catch(e){}updShock();renderInv();calcFin();});
+
+/* 1. VIDEO */
+function makeVid(){
+  var lines=el('v-lines').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!lines.length){alert('Enter at least 1 line!');return;}
+  var cv=el('v-cv');
+  if(!cv.captureStream||typeof MediaRecorder==='undefined'){alert('Video export works best in Google Chrome.');return;}
+  var isReel=el('v-sz').value==='reel';cv.width=isReel?540:600;cv.height=isReel?960:600;
+  var th=el('v-th').value,bg1=th==='neon'?'#0f172a':th==='grn'?'#022c22':'#1c1917',bg2=th==='neon'?'#312e81':th==='grn'?'#065f46':'#78350f',acc=th==='neon'?'#38bdf8':th==='grn'?'#34d399':'#fbbf24';
+  var ctx=cv.getContext('2d'),stream=cv.captureStream(25),chunks=[];
+  var mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+  var rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+  rec.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.push(e.data);};
+  rec.onstop=function(){
+    var blob=new Blob(chunks,{type:mime||'video/webm'}),url=URL.createObjectURL(blob);
+    el('v-prev').src=url;el('v-prev').classList.remove('hidden');el('v-dl').href=url;el('v-dl').classList.remove('hidden');
+    el('v-go').disabled=false;el('v-st').textContent='✅ Ready!';
+  };
+  el('v-go').disabled=true;el('v-st').textContent='⏳ Rendering...';rec.start();
+  var fPer=50,totalF=lines.length*fPer,f=0;
+  var timer=setInterval(function(){
+    var idx=Math.min(lines.length-1,Math.floor(f/fPer)),prog=(f%fPer)/fPer;
+    var grd=ctx.createLinearGradient(0,0,cv.width,cv.height);grd.addColorStop(0,bg1);grd.addColorStop(1,bg2);
+    ctx.fillStyle=grd;ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.globalAlpha=Math.min(1,prog*3.5);ctx.fillStyle=acc;ctx.fillRect(cv.width*.15,cv.height*.42-40+(1-Math.min(1,prog*3))*20,60,5);
+    ctx.fillStyle='#fff';ctx.font='bold '+(isReel?34:36)+'px sans-serif';
+    var words=lines[idx].split(' '),row='',y=cv.height*.45+(1-Math.min(1,prog*3))*20;
+    for(var w=0;w<words.length;w++){var test=row+words[w]+' ';if(ctx.measureText(test).width>cv.width*.75&&w>0){ctx.fillText(row,cv.width*.15,y);row=words[w]+' ';y+=46;}else row=test;}
+    ctx.fillText(row,cv.width*.15,y);ctx.globalAlpha=1;f++;if(f>=totalF){clearInterval(timer);rec.stop();}
+  },40);
+}
+
+/* 2. PHOTO */
+var curImg=null,origSize=0;
+el('ph-q').addEventListener('input',function(){el('ph-qv').textContent=this.value+'%';});
+el('ph-file').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;origSize=f.size;
+  var r=new FileReader();r.onload=function(ev){var im=new Image();im.onload=function(){curImg=im;procImg();};im.src=ev.target.result;};r.readAsDataURL(f);
+});
+function procImg(){
+  if(!curImg){alert('Please select a photo first!');return;}
+  var cv=el('ph-cv'),ctx=cv.getContext('2d'),mw=parseInt(el('ph-w').value)||curImg.width;
+  var sc=mw<curImg.width?(mw/curImg.width):1;cv.width=Math.round(curImg.width*sc);cv.height=Math.round(curImg.height*sc);
+  ctx.filter=el('ph-flt').value;ctx.drawImage(curImg,0,0,cv.width,cv.height);cv.style.display='block';
+  var tKB=parseInt(el('ph-kb').value)||0,url='',q=parseInt(el('ph-q').value)/100;
+  if(tKB>0){var lo=.05,hi=.95;url=cv.toDataURL('image/jpeg',lo);for(var i=0;i<8;i++){var mid=(lo+hi)/2,u=cv.toDataURL('image/jpeg',mid),kb=((u.length-23)*.75)/1024;if(kb<=tKB){url=u;lo=mid;}else hi=mid;}}else{url=cv.toDataURL('image/jpeg',q);}
+  var newKB=(((url.length-23)*.75)/1024).toFixed(1),dl=el('ph-dl');
+  dl.href=url;dl.classList.remove('hidden');el('ph-info').classList.remove('hidden');
+  el('ph-info').innerHTML='✅ '+(origSize/1024).toFixed(1)+' KB ➔ <b style="color:var(--gr)">'+newKB+' KB</b> ('+cv.width+'×'+cv.height+'px) • GPS Stripped!';
+}
+
+/* 3. INVOICE */
+var items=[{d:'Professional Service',q:1,p:100}];
+try{el('in-biz').value=localStorage.getItem('zch_biz')||'My Business';}catch(e){el('in-biz').value='My Business';}
+el('in-biz').addEventListener('input',function(){try{localStorage.setItem('zch_biz',this.value);}catch(e){}});
+['in-type','in-biz','in-cli','in-tax','in-dis'].forEach(id=>el(id).addEventListener('input',renderInv));
+function addInv(){var d=el('in-desc').value.trim(),q=Math.max(1,parseFloat(el('in-qty').value)||1),p=Math.max(0,parseFloat(el('in-pri').value)||0);if(!d){alert('Enter item!');return;}items.push({d:d,q:q,p:p});el('in-desc').value='';el('in-pri').value='';renderInv();}
+function delInv(i){items.splice(i,1);renderInv();}
+function renderInv(){
+  var tp=esc(el('in-type').value),biz=esc(el('in-biz').value||'My Business'),cli=esc(el('in-cli').value||'Client');
+  var tax=Math.max(0,parseFloat(el('in-tax').value)||0),dis=Math.max(0,parseFloat(el('in-dis').value)||0),sub=0,rows='';
+  items.forEach((it,i)=>{var a=it.q*it.p;sub+=a;rows+='<tr><td>'+esc(it.d)+'</td><td>'+it.q+'</td><td>'+fmtRaw(it.p)+'</td><td><b>'+fmtRaw(a)+'</b> <span class="no-print" style="color:red;cursor:pointer;" onclick="delInv('+i+')">✕</span></td></tr>';});
+  var disA=sub*(dis/100),taxA=(sub-disA)*(tax/100),tot=sub-disA+taxA;
+  el('inv-sheet').innerHTML='<div style="display:flex;justify-content:space-between;border-bottom:2px solid #0f172a;padding-bottom:6px;"><div><h3 style="margin:0;">'+biz+'</h3><small>'+tp+' • '+new Date().toLocaleDateString()+'</small></div><div style="text-align:right;"><small>To:</small><br/><b>'+cli+'</b></div></div>'+
+  '<table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr>'+rows+'</table><div style="text-align:right;">Subtotal: '+fmtRaw(sub)+(dis?'<br/>Disc ('+dis+'%): -'+fmtRaw(disA):'')+(tax?'<br/>Tax ('+tax+'%): +'+fmtRaw(taxA):'')+'<div style="font-size:1.1rem;font-weight:800;margin-top:4px;">Total: '+fmtRaw(tot)+'</div></div>';
+}
+function copyInv(){var sub=items.reduce((a,b)=>a+b.q*b.p,0),tot=(sub*(1-(parseFloat(el('in-dis').value)||0)/100))*(1+(parseFloat(el('in-tax').value)||0)/100);copyText('🧾 '+el('in-type').value+' from '+(el('in-biz').value||'Business')+'\nClient: '+(el('in-cli').value||'Client')+'\nTotal: '+fmtRaw(tot));}
+
+/* 4. AI CLEANER */
+function updAI(){var v=el('ai-box').value,w=v.trim()?v.trim().split(/\s+/).length:0;el('ai-stats').textContent='Words: '+w+' | Chars: '+v.length;}
+el('ai-box').addEventListener('input',updAI);
+function aiAct(m){
+  var v=el('ai-box').value;
+  if(m==='clean')v=v.replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/\*\*/g,'').replace(/^#{1,6}\s*/gm,'').replace(/—/g,'-').replace(/([?&])utm_source=chatgpt\.com(&?)/gi,'$1').replace(/\n{3,}/g,'\n\n').trim();
+  if(m==='up')v=v.toUpperCase();if(m==='low')v=v.toLowerCase();
+  if(m==='title')v=v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+  if(m==='dedup'){var s={},o=[];v.split('\n').forEach(l=>{if(!s[l]){s[l]=1;o.push(l);}});v=o.join('\n');}
+  el('ai-box').value=v;updAI();
+}
+try{el('pad-box').value=localStorage.getItem('zch_pad')||'';el('pad-box').addEventListener('input',function(){localStorage.setItem('zch_pad',this.value);});}catch(e){}
+
+/* 5. SECURITY */
+function makeWA(){var n=el('wa-num').value.replace(/\D/g,''),m=encodeURIComponent(el('wa-msg').value.trim());if(n.length<8){alert('Enter valid number with country code (e.g. 919876543210)');return;}var l='https://wa.me/'+n+(m?'?text='+m:'');el('wa-out').innerHTML='✅ <a href="'+l+'" target="_blank" style="color:var(--gr)">'+esc(l)+'</a>';copyText(l);}
+el('pw-in').addEventListener('input',function(){var p=this.value;if(!p){el('pw-res').textContent='Type or generate below:';return;}var pool=(/[a-z]/.test(p)?26:0)+(/[A-Z]/.test(p)?26:0)+(/[0-9]/.test(p)?10:0)+(/[^a-zA-Z0-9]/.test(p)?32:0);var sec=Math.pow(2,p.length*Math.log2(pool||1))/1e10;el('pw-res').innerHTML='Crack Time: <b>'+(sec<1?'Instant ❌':sec<86400?Math.round(sec)+' sec ⚠️':Math.round(sec/31536000).toLocaleString()+' years ✅')+'</b>';});
+function genPw(){var ch='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*',s='',a=new Uint32Array(16);if(window.crypto)crypto.getRandomValues(a);for(var i=0;i<16;i++)s+=ch[(a[i]||Math.floor(Math.random()*999))%ch.length];el('pw-in').value=s;el('pw-in').dispatchEvent(new Event('input'));}
+function chkLink(){var raw=el('lk-in').value.trim();if(!raw){alert('Paste URL!');return;}try{var u=new URL(raw.indexOf('http')===0?raw:'https://'+raw),f=[];if(u.protocol==='http:')f.push('Not HTTPS');if(u.hostname.indexOf('xn--')===0)f.push('Lookalike domain');if(u.username)f.push('@ Trick');['utm_source','utm_medium','utm_campaign','fbclid','gclid','si'].forEach(k=>u.searchParams.delete(k));el('lk-res').innerHTML=(f.length?'<span style="color:var(--rd)">⚠️ '+f.join(', ')+'</span>':'<span style="color:var(--gr)">✅ Clean URL</span>')+'<div style="margin-top:4px;word-break:break-all;"><b>'+esc(u.toString())+'</b></div>';}catch(e){el('lk-res').innerHTML='<span style="color:var(--rd)">❌ Invalid URL.</span>';}}
+
+/* 6. FINANCE */
+['f-amt','f-mo','f-rt','f-yr'].forEach(id=>el(id).addEventListener('input',calcFin));
+function calcFin(){var P=Math.max(0,parseFloat(el('f-amt').value)||0),M=Math.max(0,parseFloat(el('f-mo').value)||0),r=Math.max(0,parseFloat(el('f-rt').value)||0)/100/12,n=Math.max(1,parseInt(el('f-yr').value)||1)*12;var fv=P*Math.pow(1+r,n)+(r>0?M*((Math.pow(1+r,n)-1)/r):M*n),emi=r>0?(P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1):(P/n);el('f-out').innerHTML='📈 <b>Future Value:</b> <b style="color:var(--gr)">'+fmtRaw(fv)+'</b><br/>🏦 <b>Monthly EMI:</b> <b style="color:var(--am)">'+fmtRaw(emi)+'</b> (Interest: <b style="color:var(--rd)">'+fmtRaw(Math.max(0,emi*n-P))+'</b>)';}
+
+/* LEGAL & SETTINGS */
+function showLegal(t){
+  ['about','priv','term','disc','cont'].forEach(k=>el('lgb-'+k).classList.toggle('act',k===t));
+  var docs={
+    about:'<b>About ZeroCostHub</b><br/><br/>ZeroCostHub is a privacy-first online utility suite offering free browser tools (video reels, image KB compression, PDF invoicing, text formatting, security checks, and finance math) with zero login.',
+    priv:'<b>Privacy Policy</b><br/><br/>All file and text processing happens 100% locally inside your web browser. Nothing is uploaded to external servers. Local settings and draft notes remain on your device only. If Google AdSense is enabled, cookies may be used to personalize ads.',
+    term:'<b>Terms &amp; Conditions</b><br/><br/>By using ZeroCostHub, you agree to use these tools lawfully for personal or business productivity. Tools are provided "as is" without warranties. Users are responsible for verifying exported invoices, taxes, and financial figures.',
+    disc:'<b>Disclaimer &amp; Copyright</b><br/><br/>ZeroCostHub hosts zero pirated software or copyrighted files. All calculators and utilities are original client-side scripts for informational and productivity purposes.',
+    cont:'<b>Contact Us</b><br/><br/>For support, feedback, or business inquiries:<br/>Email: <b>support@yourdomain.com</b><br/>(Note: Replace with your real email before launching publicly).'
+  };
+  el('legal-content').innerHTML=docs[t];
+}
+function clearData(){try{localStorage.clear();}catch(e){}alert('All local data cleared!');location.reload();}
+
+/* INIT */
+try{
+  var st=localStorage.getItem('zch_thm');if(st)setTheme(st);
+  var sc=localStorage.getItem('zch_cur');if(sc&&rates[sc]){cur=sc;el('g-cur').value=sc;}
+  var sl=localStorage.getItem('zch_lang')||'auto';applyLang(sl);
+}catch(e){applyLang('auto');}
+updShock();renderInv();calcFin();showLegal('about');
+</script>
+</body>
+</html>
